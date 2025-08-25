@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyc2xawdd84kg"]
+
+[ext_resource type="Texture2D" uid="uid://c5iigqv2bdib6" path="res://characters/worm_bait_01.png" id="1_b4b6f"]
+[ext_resource type="Script" uid="uid://cbvbnbrsvleqi" path="res://Scripts/worm_bait.gd" id="1_fthw7"]
+[ext_resource type="Texture2D" uid="uid://d0bbwmh6f58dw" path="res://characters/worm_eruption_01.png" id="3_fpbjd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fgnp3"]
+radius = 2.23607
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfcok"]
+atlas = ExtResource("3_fpbjd")
+region = Rect2(0, 0, 36, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_btaov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b4b6f")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfcok")
+}],
+"loop": false,
+"name": &"invisible",
+"speed": 5.0
+}]
+
+[node name="WormBait" type="Area2D"]
+top_level = true
+collision_mask = 6
+script = ExtResource("1_fthw7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fgnp3")
+
+[node name="BaitAnimation" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_btaov")
+animation = &"invisible"
+autoplay = "default"
+
+[node name="WormTimer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

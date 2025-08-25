@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://cobjb64h7nuk4"]
+
+[ext_resource type="Script" uid="uid://btrjwa4aevs8f" path="res://Unused/spell_thrower_01.gd" id="1_1d8eq"]
+[ext_resource type="Texture2D" uid="uid://c7dohp168edpr" path="res://objects/Staff-03.png" id="2_oncjw"]
+[ext_resource type="Script" uid="uid://cbid3xpqdwq23" path="res://Unused/Staff.gd" id="3_6tsgx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjda4"]
+atlas = ExtResource("2_oncjw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_griit"]
+atlas = ExtResource("2_oncjw")
+region = Rect2(0, 0, 56, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2aa8d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjda4")
+}],
+"loop": false,
+"name": &"firebolt",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_griit")
+}],
+"loop": false,
+"name": &"invisible",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kktx"]
+radius = 13.3333
+height = 40.0
+
+[node name="Potion Thrower" type="Area2D"]
+script = ExtResource("1_1d8eq")
+
+[node name="Pivot" type="Marker2D" parent="."]
+
+[node name="Staff" type="AnimatedSprite2D" parent="Pivot"]
+texture_filter = 1
+position = Vector2(14, 0)
+sprite_frames = SubResource("SpriteFrames_2aa8d")
+animation = &"firebolt"
+script = ExtResource("3_6tsgx")
+
+[node name="ThrowingPoint" type="Marker2D" parent="Pivot/Staff"]
+unique_name_in_owner = true
+position = Vector2(-6, -7.10543e-15)
+scale = Vector2(1.66666, 1.66666)
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(16, -4)
+scale = Vector2(0.3, 0.3)
+shape = SubResource("CapsuleShape2D_4kktx")
+disabled = true

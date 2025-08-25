@@ -1,0 +1,91 @@
+[gd_scene load_steps=13 format=3 uid="uid://dfboo3vc6dh5p"]
+
+[ext_resource type="Script" uid="uid://bsdwadu43ygdv" path="res://Scripts/fire_field.gd" id="1_n4xas"]
+[ext_resource type="Texture2D" uid="uid://kinjmexrcxbj" path="res://ElvGames/Rogue Adventure/Tilesets/Sprites/RA_Hell.png" id="2_yx0jr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plwc5"]
+size = Vector2(24, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i00i3"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(24, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdwcu"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(72, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pnbg"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(120, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3nqk"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(168, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a17yd"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(216, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jjwr"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(264, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gkxn"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(312, 207, 24, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa4yh"]
+atlas = ExtResource("2_yx0jr")
+region = Rect2(360, 207, 24, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iplpk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i00i3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdwcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pnbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3nqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a17yd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jjwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gkxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa4yh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Fire Field" type="Area2D"]
+show_behind_parent = true
+top_level = true
+y_sort_enabled = true
+script = ExtResource("1_n4xas")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_plwc5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iplpk")
+autoplay = "default"
+frame = 6
+frame_progress = 0.51146
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

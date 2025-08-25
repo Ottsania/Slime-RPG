@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://c73aiih5anlye"]
+
+[ext_resource type="Script" uid="uid://bk8yur4jm2mbv" path="res://Unused/Potion Thrower.gd" id="1_x4ngi"]
+[ext_resource type="Texture2D" uid="uid://dms8rfuafugcq" path="res://objects/Alchemy_Bottle_01.png" id="2_mtvdg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kktx"]
+radius = 13.3333
+height = 40.0
+
+[node name="Potion Thrower" type="Area2D"]
+script = ExtResource("1_x4ngi")
+
+[node name="Pivot" type="Marker2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot"]
+texture_filter = 1
+position = Vector2(17, -6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_mtvdg")
+
+[node name="ThrowingPoint" type="Marker2D" parent="Pivot/Sprite2D"]
+unique_name_in_owner = true
+position = Vector2(-2, 6)
+scale = Vector2(3.33333, 3.33333)
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(16, -4)
+scale = Vector2(0.3, 0.3)
+shape = SubResource("CapsuleShape2D_4kktx")

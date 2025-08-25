@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://csl4fwlgl8hnx"]
+
+[ext_resource type="Texture2D" uid="uid://bge1dq5souvdb" path="res://particles/dust_particles_01.png" id="1_1jaaw"]
+[ext_resource type="Script" uid="uid://c1rypan1apmgt" path="res://dash_effect.gd" id="2_ltrhr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3k26"]
+atlas = ExtResource("1_1jaaw")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heqom"]
+atlas = ExtResource("1_1jaaw")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyq1l"]
+atlas = ExtResource("1_1jaaw")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eah83"]
+atlas = ExtResource("1_1jaaw")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0wi4c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3k26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_heqom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyq1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eah83")
+}],
+"loop": false,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Dash Effect" type="AnimatedSprite2D"]
+top_level = true
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_0wi4c")
+autoplay = "default"
+frame_progress = 0.858983
+script = ExtResource("2_ltrhr")

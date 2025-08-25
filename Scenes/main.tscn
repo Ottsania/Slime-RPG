@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://dqq3ym6x5e8q3"]
+
+[ext_resource type="Script" uid="uid://com1yrq33wv6t" path="res://Scripts/main.gd" id="1_ivx8h"]
+[ext_resource type="PackedScene" uid="uid://bhrmglhv2pfct" path="res://Scenes/player.tscn" id="2_k7hhg"]
+[ext_resource type="PackedScene" uid="uid://ca74kf1b6w78e" path="res://Scenes/ui.tscn" id="3_mu3x5"]
+[ext_resource type="PackedScene" uid="uid://t0k36whypkq5" path="res://Scenes/map_01.tscn" id="4_7g1ib"]
+
+[node name="Main" type="Node" node_paths=PackedStringArray("player")]
+script = ExtResource("1_ivx8h")
+player = NodePath("Player")
+
+[node name="Player" parent="." instance=ExtResource("2_k7hhg")]
+position = Vector2(240, 400)
+
+[node name="TurnTimer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+
+[node name="UI" parent="." instance=ExtResource("3_mu3x5")]
+
+[node name="Map 01" parent="." groups=["Maps"] instance=ExtResource("4_7g1ib")]
+position = Vector2(-3, 16)
+
+[node name="PhaseLabel" type="Label" parent="."]
+visible = false
+offset_left = 215.0
+offset_top = 346.0
+offset_right = 255.0
+offset_bottom = 369.0
+
+[connection signal="cactus_attacked" from="Player" to="." method="_on_player_cactus_attacked"]
+[connection signal="slime_attacked" from="Player" to="." method="_on_player_slime_attacked"]
+[connection signal="baited" from="Player/State Machine/Idle" to="." method="_on_idle_baited"]
+[connection signal="baited" from="Player/State Machine/Worm" to="." method="_on_worm_baited"]
+[connection signal="timeout" from="TurnTimer" to="." method="_on_turn_timer_timeout"]
+[connection signal="pressed" from="UI/Top/SlimeStarter" to="." method="_on_slime_starter_pressed"]
+[connection signal="pressed" from="UI/Top/WormStarter" to="." method="_on_worm_starter_pressed"]
+[connection signal="pressed" from="UI/Top/CactusStarter" to="." method="_on_cactus_starter_pressed"]
+[connection signal="pressed" from="UI/Top/FireStarter" to="." method="_on_fire_starter_pressed"]
+[connection signal="pressed" from="UI/Top/BlinkStarter" to="." method="_on_blink_starter_pressed"]
+[connection signal="pressed" from="UI/Top/CounterspellStarter" to="." method="_on_counterspell_starter_pressed"]
+[connection signal="pressed" from="UI/Hotbar/FireboltStarter" to="." method="_on_firebolt_starter_pressed"]
+[connection signal="pressed" from="UI/Hotbar/AxeStarter" to="." method="_on_axe_starter_pressed"]
+[connection signal="pressed" from="UI/Hotbar/BaitStarter" to="." method="_on_bait_starter_pressed"]
+[connection signal="pressed" from="UI/Hotbar/ExploreStarter" to="." method="_on_explore_starter_pressed"]
+[connection signal="pressed" from="UI/Hotbar/PlayerWormStarter" to="." method="_on_player_worm_starter_pressed"]
+
+[editable path="Player"]
+[editable path="UI"]

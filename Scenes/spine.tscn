@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3 uid="uid://cw0j3fcy18dgu"]
+
+[ext_resource type="Script" uid="uid://babbrg0x1tbh2" path="res://Scripts/spine.gd" id="1_8g3nv"]
+[ext_resource type="Texture2D" uid="uid://66p8cxahto41" path="res://ElvGames/Rogue Adventure/User Interface/Item Icons/RA_Item_Icons.png" id="2_wrt61"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lswmx"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2p1rs"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(256, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjqep"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(272, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tvce"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(288, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4duj"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(304, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u8fq"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(304, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bep3g"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(288, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dltra"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(272, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnl44"]
+atlas = ExtResource("2_wrt61")
+region = Rect2(256, 304, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ph52"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2p1rs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjqep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tvce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4duj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u8fq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bep3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dltra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnl44")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Spine" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+collision_mask = 17
+script = ExtResource("1_8g3nv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_lswmx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2ph52")
+autoplay = "default"
+frame = 7
+frame_progress = 0.520771
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
